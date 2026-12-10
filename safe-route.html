@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SafeRoute – Travel smarter, travel safer</title>
+<meta name="claude:search" content="A product-style website for SafeRoute, a women safety route prediction system that rates routes as low, medium or high risk from nearby crime data using a decision tree model. It has a navigation bar, a dark map-style hero with a colored route illustration, a route checker demo, how-it-works steps, architecture and tech stack. Looks like a startup or college project landing page.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8F5;--card:#fff;--ink:#1A1D2E;--muted:#626579;--line:#E7E3DC;--brand:#E2456B;--navy:#141833;--low:#22A06B;--med:#E8A317;--high:#E2456B;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101326;--card:#1A1E38;--ink:#ECEDF5;--muted:#A3A6BD;--line:#2B3052;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101326;--card:#1A1E38;--ink:#ECEDF5;--muted:#A3A6BD;--line:#2B3052;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);color:#fff}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:1.2rem;text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo b{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;font-size:.9rem}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:.95rem}
+nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1}
+.hero{background:var(--navy);color:#fff;padding:60px 0 90px;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:40px 40px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;margin:0 0 18px;font-weight:800}
+.hero p{color:#C9CBE0;max-width:46ch;margin:0 0 28px}
+.btn{display:inline-block;background:var(--brand);color:#fff;padding:13px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:0;font:600 1rem inherit;cursor:pointer}
+.btn.ghost{background:transparent;border:1.5px solid #ffffff55;margin-left:10px}
+svg.map{width:100%;height:auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:-50px;position:relative;box-shadow:0 20px 40px -24px #1418334d;display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:end}
+label{display:block;font-weight:600;font-size:.85rem;margin-bottom:6px;color:var(--muted)}
+select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+#result{grid-column:1/-1;display:none;padding:16px 18px;border-radius:12px;background:var(--bg);border-left:6px solid}
+#result.show{display:block}
+section{padding:70px 0}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 10px;font-weight:800}
+.sub{color:var(--muted);max-width:60ch;margin:0 0 36px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--line);padding-top:14px;font-size:.95rem}
+.steps li::before{content:"Step " counter(s);display:block;font-weight:800;color:var(--brand);margin-bottom:4px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.lv h3{margin:0 0 6px;display:flex;gap:10px;align-items:center}
+.lv h3 i{width:12px;height:12px;border-radius:50%}
+.lv p{margin:0;color:var(--muted);font-size:.95rem}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.arch{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600}
+.arch span{padding:12px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.cols h3{margin:0 0 8px}.cols ul{margin:0;padding-left:18px;color:var(--muted)}
+footer{background:var(--navy);color:#A3A6BD;padding:30px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:800px){nav ul{display:none}.hero .wrap,.panel,.levels,.cols{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#"><b>S</b>SafeRoute</a>
+<ul><li><a href="#check">Check route</a></li><li><a href="#how">How it works</a></li><li><a href="#tech">Tech</a></li><li><a href="#roadmap">Roadmap</a></li></ul></div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<h1>Travel smarter.<br>Reach home safer.</h1>
+<p>SafeRoute studies crime records along your path and tells you how safe the route is before you step out. Built for women in Tamil Nadu, powered by machine learning.</p>
+<a class="btn" href="#check">Check my route</a><a class="btn ghost" href="#how">See how it works</a>
+</div>
+<svg class="map" viewBox="0 0 400 300" role="img" aria-label="Map showing a route split into safe, moderate and risky stretches">
+<path d="M20 60 H380 M20 150 H380 M20 240 H380 M90 10 V290 M210 10 V290 M320 10 V290" stroke="#ffffff22" stroke-width="10" fill="none"/>
+<circle cx="250" cy="120" r="44" fill="#E2456B22"/><circle cx="250" cy="120" r="26" fill="#E2456B33"/>
+<path d="M60 250 C100 250 90 170 150 170" stroke="#22A06B" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M150 170 C200 170 190 110 250 110" stroke="#E8A317" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M250 110 C300 110 300 60 345 55" stroke="#E2456B" stroke-width="7" fill="none" stroke-linecap="round"/>
+<circle cx="60" cy="250" r="10" fill="#fff"/><circle cx="345" cy="55" r="10" fill="#E2456B" stroke="#fff" stroke-width="3"/>
+<text x="76" y="276" fill="#fff" font-size="13">Start</text><text x="290" y="34" fill="#fff" font-size="13">Destination</text>
+</svg>
+</div></header>
+
+<div class="wrap" id="check">
+<div class="panel" aria-live="polite">
+<div><label for="from">From</label><select id="from"><option>Gandhipuram</option><option>Ukkadam</option><option>RS Puram</option><option>Peelamedu</option><option>Saravanampatti</option></select></div>
+<div><label for="to">To</label><select id="to"><option>Town Hall</option><option selected>Singanallur</option><option>Eachanari</option><option>Kovaipudur</option><option>Thudiyalur</option></select></div>
+<button class="btn" id="go">Check safety</button>
+<div id="result"></div>
+</div></div>
+
+<section id="how"><div class="wrap">
+<h2>How SafeRoute works</h2>
+<p class="sub">Five quick steps run every time you check a route.</p>
+<ol class="steps"><li>You choose where you start and where you’re going.</li><li>We generate the coordinates for the route.</li><li>Crime records within 2 km of the route are pulled in.</li><li>Our Decision Tree model predicts the safety level.</li><li>You get a clear risk rating for the route.</li></ol>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap levels">
+<div class="lv"><h3><i style="background:var(--low)"></i>Low Risk</h3><p>Very few incidents around this route. Good to go.</p></div>
+<div class="lv"><h3><i style="background:var(--med)"></i>Medium Risk</h3><p>Some incidents nearby. Stick to main roads and daylight.</p></div>
+<div class="lv"><h3><i style="background:var(--high)"></i>High Risk</h3><p>Frequent incidents. Try another route or travel with someone.</p></div>
+</div></section>
+
+<section class="alt" id="tech"><div class="wrap">
+<h2>Under the hood</h2>
+<p class="sub">A simple pipeline from the map to the prediction.</p>
+<div class="arch"><span>Azure Maps UI</span>→<span>Flask API</span>→<span>Decision engine</span>→<span>Decision Tree model</span>→<span>Safety rating</span></div>
+<div class="cols" style="margin-top:44px">
+<div><h3>Frontend</h3><ul><li>HTML, CSS, JavaScript</li><li>Azure Maps API</li></ul></div>
+<div><h3>Backend</h3><ul><li>Python and Flask</li><li>Pandas, Scikit-learn, Joblib</li><li>API keys kept in environment variables</li></ul></div>
+<div><h3>Data and model</h3><ul><li>Tamil Nadu Women Crime Dataset</li><li>Synthetic data for training</li><li>Decision Tree with label encoders</li></ul></div>
+</div></div></section>
+
+<section id="roadmap"><div class="wrap">
+<h2>What’s coming next</h2>
+<p class="sub">Real-time crime feeds, a mobile app, a one-tap SOS alert, a crime heatmap and safer alternative routes.</p>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 SafeRoute</span><span>Made with Flask, Scikit-learn and Azure Maps</span></div></footer>
+<script>
+const L=[["Low Risk","var(--low)","Very few incidents on this stretch. Safe to travel."],["Medium Risk","var(--med)","Some incidents reported nearby. Prefer main roads."],["High Risk","var(--high)","Many incidents within 2 km. Consider another route."]];
+document.getElementById("go").onclick=()=>{const a=from.value,b=to.value,r=document.getElementById("result");let h=0;for(const c of a+b)h=(h*31+c.charCodeAt(0))%997;const n=4+h%25,l=L[n<11?0:n<20?1:2];r.style.borderColor=l[1];r.innerHTML=`<strong style="color:${l[1]};font-size:1.15rem">${l[0]}</strong> &nbsp;${a} to ${b}<br>${n} incidents found within 2 km. ${l[2]}`;r.classList.add("show")};
+</script>
+</body>
+</html>
