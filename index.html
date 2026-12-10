@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <title>Women Safety Route Prediction</title>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css">
   <link rel="stylesheet" href="style.css">
+  <script>if (!localStorage.getItem("wsr_token")) location.replace("login.html");</script>
 </head>
-
 <body>
-  <h2>Women Safety Route Prediction System</h2>
+  <h2>Women Safety Route Prediction System - Coimbatore</h2>
+  <div class="topbar"><span id="userName"></span><button id="logoutBtn" type="button">Log out</button></div>
 
   <div class="controls">
     <div class="toggleWrap">
@@ -21,15 +21,14 @@
       <span>Women Safety Mode</span>
     </div>
 
-    <input type="text" id="sourceInput" placeholder="Enter Source">
-    <input type="text" id="destinationInput" placeholder="Enter Destination">
+    <input type="text" id="sourceInput" placeholder="Source (e.g. Gandhipuram)" list="areaList" autocomplete="off">
+    <input type="text" id="destinationInput" placeholder="Destination (e.g. Peelamedu)" list="areaList" autocomplete="off">
+    <datalist id="areaList"></datalist>
 
     <button id="routeBtn" type="button">Show Route</button>
     <button id="alternateRouteBtn" type="button">Show Alternate Route</button>
     <button id="dayNightBtn" type="button">Switch to Night Mode</button>
   </div>
-
-
 
   <div id="myMap"></div>
 

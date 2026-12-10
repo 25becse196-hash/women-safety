@@ -94,3 +94,22 @@ body.night-ui button {
   color: #e6edf7;
   border: 1px solid rgba(255,255,255,0.15);
 }
+/* ---- topbar ---- */
+.topbar { display:flex; justify-content:flex-end; align-items:center; gap:12px; padding:8px 16px; font-size:14px; }
+.topbar button { padding:6px 12px; }
+
+/* ---- login page ---- */
+.authWrap { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; background:#eef3fb; }
+.authCard { width:100%; max-width:380px; background:#fff; border-radius:10px; padding:28px; box-shadow:0 2px 14px rgba(0,0,0,.12); }
+.authCard h1 { margin:0 0 4px; font-size:22px; color:#1f3b63; }
+.authCard p.sub { margin:0 0 18px; color:#666; font-size:14px; }
+.tabs { display:flex; margin-bottom:16px; border-bottom:2px solid #e3e8f0; }
+.tabs button { flex:1; background:none; color:#555; border-radius:0; padding:10px; border-bottom:3px solid transparent; margin-bottom:-2px; }
+.tabs button.active { color:#4a90e2; border-bottom-color:#4a90e2; font-weight:bold; }
+.tabs button:hover { background:none; }
+.authCard label { display:block; font-size:13px; margin:12px 0 4px; color:#444; }
+.authCard input { width:100%; box-sizing:border-box; padding:10px; border:1px solid #ccc; border-radius:5px; font-size:15px; }
+.authCard input:focus-visible, button:focus-visible { outline:3px solid #9cc3f5; outline-offset:1px; }
+.authCard .submit { width:100%; margin-top:18px; padding:12px; font-size:15px; }
+.authCard .submit:disabled { opacity:.6; cursor:wait; }
+.err { color:#c0392b; font-size:14px; min-height:20px; margin-top:10px; }
